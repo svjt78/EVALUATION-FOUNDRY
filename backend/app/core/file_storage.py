@@ -63,6 +63,93 @@ class FileStorage:
         scenarios.append(scenario)
         self.save_scenarios(scenarios)
 
+    def update_scenario(self, scenario_id: str, updates: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """Update a scenario's metadata (not test cases)."""
+        scenarios = self.get_scenarios()
+        updated_scenario = None
+
+        for scenario in scenarios:
+            if scenario.get("scenario_id") == scenario_id:
+                # Update only the provided fields
+                for key, value in updates.items():
+                    if key != "test_cases":  # Don't update test_cases through this method
+                        scenario[key] = value
+                updated_scenario = scenario
+                break
+
+        if updated_scenario:
+            self.save_scenarios(scenarios)
+            return updated_scenario
+        return None
+
+    def delete_scenario(self, scenario_id: str) -> bool:
+        """Delete a scenario."""
+        scenarios = self.get_scenarios()
+        original_length = len(scenarios)
+        scenarios = [s for s in scenarios if s.get("scenario_id") != scenario_id]
+
+        if len(scenarios) < original_length:
+            self.save_scenarios(scenarios)
+            return True
+        return False
+
+    def add_test_case(self, scenario_id: str, test_case: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """Add a test case to a scenario."""
+        scenarios = self.get_scenarios()
+        updated_scenario = None
+
+        for scenario in scenarios:
+            if scenario.get("scenario_id") == scenario_id:
+                if "test_cases" not in scenario:
+                    scenario["test_cases"] = []
+                scenario["test_cases"].append(test_case)
+                updated_scenario = scenario
+                break
+
+        if updated_scenario:
+            self.save_scenarios(scenarios)
+            return updated_scenario
+        return None
+
+    def update_test_case(self, scenario_id: str, test_case_id: str, updates: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """Update a test case within a scenario."""
+        scenarios = self.get_scenarios()
+        updated_test_case = None
+
+        for scenario in scenarios:
+            if scenario.get("scenario_id") == scenario_id:
+                for test_case in scenario.get("test_cases", []):
+                    if test_case.get("test_case_id") == test_case_id:
+                        # Update only the provided fields
+                        for key, value in updates.items():
+                            test_case[key] = value
+                        updated_test_case = test_case
+                        break
+                break
+
+        if updated_test_case:
+            self.save_scenarios(scenarios)
+            return updated_test_case
+        return None
+
+    def delete_test_case(self, scenario_id: str, test_case_id: str) -> bool:
+        """Delete a test case from a scenario."""
+        scenarios = self.get_scenarios()
+
+        for scenario in scenarios:
+            if scenario.get("scenario_id") == scenario_id:
+                original_length = len(scenario.get("test_cases", []))
+                scenario["test_cases"] = [
+                    tc for tc in scenario.get("test_cases", [])
+                    if tc.get("test_case_id") != test_case_id
+                ]
+
+                if len(scenario["test_cases"]) < original_length:
+                    self.save_scenarios(scenarios)
+                    return True
+                return False
+        return False
+
     # Model Configs
     def get_model_configs(self) -> List[Dict[str, Any]]:
         """Get all model configurations."""

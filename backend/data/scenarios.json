@@ -82,5 +82,19 @@
         ]
       }
     ]
+  },
+  {
+    "scenario_id": "claims_qa",
+    "name": "Insurance Claims Q&A",
+    "description": "This will test claims test cases.",
+    "test_cases": [
+      {
+        "test_case_id": "TC_008",
+        "question": "What is the expected payment amount for my loss.",
+        "expected_answer": "The loss is still under investigation. We will inform you as soon as we know.",
+        "context": null,
+        "metadata": null
+      }
+    ]
   }
 ]

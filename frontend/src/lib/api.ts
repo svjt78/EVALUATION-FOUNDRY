@@ -2,6 +2,19 @@ import { Run, Scenario, ModelConfig, Metrics, Summary } from '@/types';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8005';
 
+/**
+ * Parse error response from API and return user-friendly message
+ */
+function parseErrorMessage(errorData: any, defaultMessage: string): string {
+  if (typeof errorData.detail === 'string') {
+    return errorData.detail;
+  } else if (Array.isArray(errorData.detail)) {
+    // Pydantic validation errors are arrays of error objects
+    return errorData.detail.map((err: any) => err.msg).join(', ');
+  }
+  return defaultMessage;
+}
+
 export const api = {
   // Runs
   async getRuns(): Promise<Run[]> {
@@ -39,6 +52,79 @@ export const api = {
     return res.json();
   },
 
+  async createScenario(data: { scenario_id: string; name: string; description: string; test_cases?: any[] }): Promise<Scenario> {
+    const res = await fetch(`${API_URL}/scenarios`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      throw new Error(parseErrorMessage(errorData, 'Failed to create scenario'));
+    }
+    return res.json();
+  },
+
+  async updateScenario(scenarioId: string, updates: { name?: string; description?: string }): Promise<Scenario> {
+    const res = await fetch(`${API_URL}/scenarios/${scenarioId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updates),
+    });
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      throw new Error(parseErrorMessage(errorData, 'Failed to update scenario'));
+    }
+    return res.json();
+  },
+
+  async deleteScenario(scenarioId: string): Promise<void> {
+    const res = await fetch(`${API_URL}/scenarios/${scenarioId}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      throw new Error(parseErrorMessage(errorData, 'Failed to delete scenario'));
+    }
+  },
+
+  // Test Cases
+  async createTestCase(scenarioId: string, data: { test_case_id: string; question: string; expected_answer: string; context?: string[]; metadata?: any }): Promise<Scenario> {
+    const res = await fetch(`${API_URL}/scenarios/${scenarioId}/test-cases`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      throw new Error(parseErrorMessage(errorData, 'Failed to create test case'));
+    }
+    return res.json();
+  },
+
+  async updateTestCase(scenarioId: string, testCaseId: string, updates: { question?: string; expected_answer?: string; context?: string[]; metadata?: any }): Promise<any> {
+    const res = await fetch(`${API_URL}/scenarios/${scenarioId}/test-cases/${testCaseId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updates),
+    });
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      throw new Error(parseErrorMessage(errorData, 'Failed to update test case'));
+    }
+    return res.json();
+  },
+
+  async deleteTestCase(scenarioId: string, testCaseId: string): Promise<void> {
+    const res = await fetch(`${API_URL}/scenarios/${scenarioId}/test-cases/${testCaseId}`, {
+      method: 'DELETE',
+    });
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}));
+      throw new Error(parseErrorMessage(errorData, 'Failed to delete test case'));
+    }
+  },
+
   // Model Configs
   async getConfigs(): Promise<ModelConfig[]> {
     const res = await fetch(`${API_URL}/configs`);
@@ -60,7 +146,7 @@ export const api = {
     });
     if (!res.ok) {
       const errorData = await res.json().catch(() => ({}));
-      throw new Error(errorData.detail || 'Failed to update config');
+      throw new Error(parseErrorMessage(errorData, 'Failed to update config'));
     }
     return res.json();
   },
