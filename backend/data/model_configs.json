@@ -1,0 +1,49 @@
+[
+  {
+    "config_id": "rag_gpt35_standard",
+    "name": "Customer Support Bot",
+    "description": "Balanced responses for customer inquiries with knowledge base integration",
+    "model_type": "RAG",
+    "model_name": "gpt-3.5-turbo",
+    "parameters": {
+      "temperature": 0.7,
+      "max_tokens": 500,
+      "top_p": 0.7
+    }
+  },
+  {
+    "config_id": "rag_gpt35_precise",
+    "name": "Compliance & Accuracy Bot",
+    "description": "Precise, factual responses optimized for compliance and accuracy-critical scenarios",
+    "model_type": "RAG",
+    "model_name": "gpt-3.5-turbo",
+    "parameters": {
+      "temperature": 0.3,
+      "max_tokens": 500,
+      "top_p": 0.8
+    }
+  },
+  {
+    "config_id": "rag_gpt35_creative",
+    "name": "Content Generation Bot",
+    "description": "Creative, engaging responses for content creation and marketing scenarios",
+    "model_type": "RAG",
+    "model_name": "gpt-3.5-turbo",
+    "parameters": {
+      "temperature": 0.9,
+      "max_tokens": 750,
+      "top_p": 1.0
+    }
+  },
+  {
+    "config_id": "llm_gpt35_direct",
+    "name": "Conversational AI",
+    "description": "General-purpose conversational AI without knowledge base integration",
+    "model_type": "LLM",
+    "model_name": "gpt-3.5-turbo",
+    "parameters": {
+      "temperature": 0.7,
+      "max_tokens": 500
+    }
+  }
+]

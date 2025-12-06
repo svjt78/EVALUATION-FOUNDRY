@@ -1,0 +1,86 @@
+[
+  {
+    "scenario_id": "insurance_policy_qa",
+    "name": "Insurance Policy Q&A",
+    "description": "Test cases for insurance policy questions with RAG",
+    "test_cases": [
+      {
+        "test_case_id": "TC_001",
+        "question": "What is the deductible for comprehensive coverage?",
+        "expected_answer": "$500 for comprehensive coverage",
+        "context": [
+          "Comprehensive Coverage: This coverage protects your vehicle from damage caused by events other than collision, such as theft, vandalism, fire, or natural disasters. The standard deductible is $500.",
+          "Collision Coverage: This covers damage to your vehicle from accidents with other vehicles or objects. The deductible varies from $250 to $1000."
+        ]
+      },
+      {
+        "test_case_id": "TC_002",
+        "question": "Does the policy cover rental car expenses?",
+        "expected_answer": "Yes, up to $30 per day for 30 days maximum",
+        "context": [
+          "Rental Reimbursement: If your vehicle is being repaired due to a covered claim, we will reimburse rental car expenses up to $30 per day for a maximum of 30 days.",
+          "Roadside Assistance: Available 24/7 for towing, jump starts, flat tire changes, and lockout assistance."
+        ]
+      },
+      {
+        "test_case_id": "TC_003",
+        "question": "What is the coverage limit for medical payments?",
+        "expected_answer": "$5,000 per person",
+        "context": [
+          "Medical Payments Coverage: This covers reasonable medical expenses for you and your passengers, regardless of fault. The limit is $5,000 per person.",
+          "Personal Injury Protection: Covers medical expenses, lost wages, and other costs. Available in select states."
+        ]
+      }
+    ]
+  },
+  {
+    "scenario_id": "customer_support_qa",
+    "name": "Customer Support Q&A",
+    "description": "Test cases for customer support queries",
+    "test_cases": [
+      {
+        "test_case_id": "TC_004",
+        "question": "How do I reset my password?",
+        "expected_answer": "Click 'Forgot Password' on the login page and follow the email instructions",
+        "context": [
+          "Password Reset Instructions: 1. Go to the login page 2. Click on 'Forgot Password' 3. Enter your email address 4. Check your email for a reset link 5. Click the link and create a new password.",
+          "Account Security: We recommend using strong passwords with at least 12 characters including uppercase, lowercase, numbers, and symbols."
+        ]
+      },
+      {
+        "test_case_id": "TC_005",
+        "question": "What are your business hours?",
+        "expected_answer": "Monday-Friday 9 AM to 6 PM EST, Saturday 10 AM to 4 PM EST",
+        "context": [
+          "Customer Support Hours: Our support team is available Monday through Friday from 9:00 AM to 6:00 PM Eastern Standard Time. Weekend support is available on Saturday from 10:00 AM to 4:00 PM EST.",
+          "Emergency Support: For urgent issues outside business hours, please use our emergency hotline at 1-800-EMERGENCY."
+        ]
+      }
+    ]
+  },
+  {
+    "scenario_id": "product_info_qa",
+    "name": "Product Information Q&A",
+    "description": "Test cases for product-related questions",
+    "test_cases": [
+      {
+        "test_case_id": "TC_006",
+        "question": "What is the warranty period for the UltraBook Pro?",
+        "expected_answer": "2 years manufacturer warranty with optional 3-year extended warranty",
+        "context": [
+          "UltraBook Pro Warranty: The UltraBook Pro comes with a standard 2-year manufacturer warranty covering defects in materials and workmanship. An optional 3-year extended warranty is available for purchase.",
+          "UltraBook Standard Warranty: The UltraBook Standard model includes a 1-year manufacturer warranty."
+        ]
+      },
+      {
+        "test_case_id": "TC_007",
+        "question": "Does the SmartWatch X support heart rate monitoring?",
+        "expected_answer": "Yes, 24/7 heart rate monitoring with abnormal rhythm detection",
+        "context": [
+          "SmartWatch X Health Features: Includes 24/7 heart rate monitoring, abnormal heart rhythm detection, blood oxygen monitoring, sleep tracking, and stress monitoring.",
+          "SmartWatch X Fitness Features: Built-in GPS, 50+ workout modes, automatic workout detection, and water resistance up to 50 meters."
+        ]
+      }
+    ]
+  }
+]

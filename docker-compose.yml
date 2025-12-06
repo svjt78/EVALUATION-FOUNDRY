@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: evalfoundry-backend
+    ports:
+      - "8005:8005"
+    env_file:
+      - .env
+    volumes:
+      - ./backend:/app
+      - ./backend/data:/app/data
+    command: uvicorn main:app --host 0.0.0.0 --port 8005 --reload
+    networks:
+      - evalfoundry-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: evalfoundry-frontend
+    ports:
+      - "3005:3005"
+    env_file:
+      - .env
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    command: npm run dev
+    depends_on:
+      - backend
+    networks:
+      - evalfoundry-network
+
+networks:
+  evalfoundry-network:
+    driver: bridge
+
+volumes:
+  backend-data:
