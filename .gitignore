@@ -47,6 +47,7 @@ build/
 
 # Claude Code
 .claude/
+claude_build_prompt.md
 
 # OS
 .DS_Store
