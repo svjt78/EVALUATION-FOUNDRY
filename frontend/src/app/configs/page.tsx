@@ -218,7 +218,7 @@ export default function ConfigsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Model Configurations</h1>
+        <h1 className="text-3xl font-bold text-gray-900">Agent Configurations</h1>
         <p className="text-gray-500 mt-1">{configs.length} configurations available</p>
       </div>
 
